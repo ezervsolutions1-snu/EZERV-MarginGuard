@@ -56,15 +56,15 @@ Source: [Instacart Market Basket Analysis – Kaggle](https://www.kaggle.com/dat
 
 ### Dataset 2: Groceries Dataset
 
-Source: https://books.psychstat.org/rdata/market-basket-analysis.html
+Source: [Download Groceries Dataset (CSV)](https://raw.githubusercontent.com/shreyaskhadse/data_files/master/groceries.csv)
 
 - 9,835 grocery transactions.
 - 169 grocery categories.
 - Contains lists of products purchased in each transaction.
 
-**Advantages:** Smaller and easier to process. Suitable for understanding and testing Apriori and association rules.
+Advantages: Smaller and easier to process. Suitable for understanding and testing Apriori and association rules.
 
-**Limitations:** Limited transaction period and aggregated product categories.
+Limitations: Limited transaction period and aggregated product categories.
 
 ### Dataset 3: UCI Online Retail
 
