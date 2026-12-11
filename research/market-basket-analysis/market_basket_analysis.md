@@ -43,7 +43,7 @@ A lift greater than 1 indicates a positive association, a lift of 1 indicates in
 
 ### Dataset 1: Instacart Market Basket Analysis
 
-Source: https://www.kaggle.com/competitions/instacart-market-basket-analysis/data
+Source: [Instacart Market Basket Analysis – Kaggle](https://www.kaggle.com/datasets/psparks/instacart-market-basket-analysis)
 
 - More than 3 million grocery orders.
 - Data from over 200,000 users.
