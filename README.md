@@ -103,3 +103,5 @@ This section documents supermarket business operations, profitability challenges
 - [Business Pain Points](research/business-domain/pain_points.md)
 - [Profitability Analysis](research/business-domain/profitability_analysis.md)
 - [Supermarket Workflows](research/business-domain/supermarket_workflows.md)
+- - [Business Requirements](research/business-domain/requirements.md)
+
