@@ -61,3 +61,48 @@ These are proposed choices, not a statement that the components are already impl
 ## Development status
 
 The project plan proposes a 16-week student MVP, progressing from sample data and business rules through margin/billing checks, inventory and expense workflows, supplier comparison, customer handoff, one predictive feature, and integration. Detailed installation, configuration, and contribution instructions will be added when the corresponding code and project tooling are available.
+
+## Business Domain Research
+
+This section documents the business research carried out for EZERV MarginGuard, focusing on grocery stores and supermarkets.
+
+### Market Basket Analysis
+
+Market Basket Analysis (MBA) is used to identify products that are frequently purchased together by analysing supermarket transaction data.
+
+**Research areas:**
+- Supermarket purchasing patterns and product associations.
+- Support, confidence and lift measurements.
+- Grocery transaction dataset identification.
+- Product bundling, cross-selling and promotional strategies.
+- Applications of MBA in improving retail business decisions.
+
+### Dataset Research
+
+The following datasets are being explored:
+
+1. **Instacart Market Basket Analysis:** Large-scale grocery purchasing data.
+2. **Groceries Dataset:** Smaller dataset for studying product associations.
+3. **UCI Online Retail:** Transaction data for analysing retail purchasing patterns.
+
+### Research Documentation
+
+Detailed findings, dataset recommendations, business applications and limitations are documented here:
+
+[Market Basket Analysis – Business Research](research/market-basket-analysis/market_basket_analysis.md)
+
+## Business Domain Research
+
+This section documents supermarket business operations, profitability challenges and Market Basket Analysis research for MarginGuard.
+
+### Market Basket Analysis
+- [Market Basket Analysis Research](research/market-basket-analysis/market_basket_analysis.md)
+
+### Supermarket Business Research
+- [Business Scenarios](research/business-domain/business_scenarios.md)
+- [Business Pain Points](research/business-domain/pain_points.md)
+- [Profitability Analysis](research/business-domain/profitability_analysis.md)
+- [Supermarket Workflows](research/business-domain/supermarket_workflows.md)
+- [Business Requirements](research/business-domain/requirements.md)
+- [Sample Supermarket Business Case](research/business-domain/sample_business_case.md)
+
