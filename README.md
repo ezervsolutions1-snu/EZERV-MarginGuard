@@ -90,3 +90,16 @@ The following datasets are being explored:
 Detailed findings, dataset recommendations, business applications and limitations are documented here:
 
 [Market Basket Analysis – Business Research](research/market-basket-analysis/market_basket_analysis.md)
+
+## Business Domain Research
+
+This section documents supermarket business operations, profitability challenges and Market Basket Analysis research for MarginGuard.
+
+### Market Basket Analysis
+- [Market Basket Analysis Research](research/market-basket-analysis/market_basket_analysis.md)
+
+### Supermarket Business Research
+- [Business Scenarios](research/business-domain/business_scenarios.md)
+- [Business Pain Points](research/business-domain/pain_points.md)
+- [Profitability Analysis](research/business-domain/profitability_analysis.md)
+- [Supermarket Workflows](research/business-domain/supermarket_workflows.md)
