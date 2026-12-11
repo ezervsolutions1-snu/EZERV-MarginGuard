@@ -1,25 +1,21 @@
 # Market Basket Analysis: Evaluation & Visualisation Strategy
 
-> **Project:** EZERV MarginGuard  
-> **Contribution area:** FP-Growth evaluation, association-rule interpretation, and dashboard visualisation strategy  
-> **Role:** Member 3
 
 ## Table of Contents
 
 - [1. Overview](#1-overview)
-- [2. Scope of My Contribution](#2-scope-of-my-contribution)
-- [3. Market Basket Analysis Basics](#3-market-basket-analysis-basics)
-- [4. Algorithm Evaluation](#4-algorithm-evaluation)
-  - [4.1 Apriori](#41-apriori)
-  - [4.2 FP-Growth](#42-fp-growth)
-  - [4.3 Apriori vs FP-Growth](#43-apriori-vs-fp-growth)
-- [5. Association-Rule Interpretation](#5-association-rule-interpretation)
-- [6. Retail Business Applications](#6-retail-business-applications)
-- [7. Proposed Dashboard & Visualisations](#7-proposed-dashboard--visualisations)
-- [8. Limitations & Improvements](#8-limitations--improvements)
-- [9. Proposed Processing Flow](#9-proposed-processing-flow)
-- [10. Evaluation Plan & Next Steps](#10-evaluation-plan--next-steps)
-- [11. Contribution Summary](#11-contribution-summary)
+- [2. Market Basket Analysis Basics](#2-market-basket-analysis-basics)
+- [3. Algorithm Evaluation](#3-algorithm-evaluation)
+  - [3.1 Apriori](#31-apriori)
+  - [3.2 FP-Growth](#32-fp-growth)
+  - [3.3 Apriori vs FP-Growth](#33-apriori-vs-fp-growth)
+- [4. Association-Rule Interpretation](#4-association-rule-interpretation)
+- [5. Retail Business Applications](#5-retail-business-applications)
+- [6. Proposed Dashboard & Visualisations](#6-proposed-dashboard--visualisations)
+- [7. Limitations & Improvements](#7-limitations--improvements)
+- [8. Proposed Processing Flow](#8-proposed-processing-flow)
+- [9. Evaluation Plan & Next Steps](#9-evaluation-plan--next-steps)
+
 
 ---
 
@@ -29,22 +25,11 @@ Market Basket Analysis (MBA) is a data-mining technique used to identify product
 
 This README documents my contribution to the team's MBA work. My focus is on evaluating **FP-Growth**, interpreting association rules, and proposing ways to present the results as useful retail insights.
 
-> **Scope note:** This is the research and evaluation component of the team project. It is not the complete implementation or documentation of the MBA module.
 
-## 2. Scope of My Contribution
 
-| Area | Work covered |
-|---|---|
-| Algorithm research | Study FP-Growth and its advantages and limitations |
-| Algorithm comparison | Compare FP-Growth with Apriori |
-| Rule interpretation | Understand support, confidence, and lift |
-| Business analysis | Translate patterns into possible retailer actions |
-| Visualisation | Propose dashboard sections and suitable charts |
-| Improvement research | Identify limitations of basic MBA and possible enhancements |
+## 2. Market Basket Analysis Basics
 
-## 3. Market Basket Analysis Basics
-
-### 3.1 Key terms
+### 2.1 Key terms
 
 - **Transaction:** A single purchase record containing one or more products.
 - **Itemset:** A group of one or more products.
@@ -53,7 +38,7 @@ This README documents my contribution to the team's MBA work. My focus is on eva
 
 An association rule describes a purchasing relationship. It does **not** prove that purchasing A causes a customer to purchase B.
 
-### 3.2 Association-rule metrics
+### 2.2 Association-rule metrics
 
 | Metric | What it tells us | Formula |
 |---|---|---|
@@ -69,9 +54,9 @@ An association rule describes a purchasing relationship. It does **not** prove t
 
 A high lift does not automatically mean that a rule is commercially valuable. The number of affected transactions, product margins, stock availability, and promotion costs also matter.
 
-## 4. Algorithm Evaluation
+## 3. Algorithm Evaluation
 
-### 4.1 Apriori
+### 3.1 Apriori
 
 Apriori finds frequent itemsets by generating candidate itemsets and checking their support.
 
@@ -96,7 +81,7 @@ Apriori finds frequent itemsets by generating candidate itemsets and checking th
 
 Apriori can still be suitable for smaller datasets and simpler use cases.
 
-### 4.2 FP-Growth
+### 3.2 FP-Growth
 
 FP-Growth (Frequent Pattern Growth) discovers frequent itemsets without explicitly generating the candidate sets used by Apriori. It compresses transaction data into an **FP-Tree (Frequent Pattern Tree)** and mines patterns from that tree.
 
@@ -122,7 +107,7 @@ FP-Growth (Frequent Pattern Growth) discovers frequent itemsets without explicit
 - Memory usage can be significant when transactions share few common prefixes.
 - Performance depends on the dataset; FP-Growth is not guaranteed to outperform Apriori in every case.
 
-### 4.3 Apriori vs FP-Growth
+### 3.3 Apriori vs FP-Growth
 
 | Aspect | Apriori | FP-Growth |
 |---|---|---|
@@ -136,7 +121,7 @@ FP-Growth (Frequent Pattern Growth) discovers frequent itemsets without explicit
 
 **Fair comparison:** Run both algorithms on the same transaction dataset using the same minimum support threshold. If both implementations are correct, they should identify the same frequent itemsets and support counts. Then compare execution time and memory usage.
 
-## 5. Association-Rule Interpretation
+## 4. Association-Rule Interpretation
 
 MBA can generate many mathematical rules, but supermarket managers generally need to understand the business opportunity behind a pattern.
 
@@ -148,7 +133,7 @@ This can be explained as: customers whose transactions contain bread also freque
 
 The rule may suggest a bundle, cross-selling recommendation, or promotion to test. It does not guarantee that the proposed action will increase sales or profit.
 
-## 6. Retail Business Applications
+## 5. Retail Business Applications
 
 | Pattern or finding | Possible retailer action | What to measure |
 |---|---|---|
@@ -164,9 +149,9 @@ The rule may suggest a bundle, cross-selling recommendation, or promotion to tes
 - Co-purchase does not prove causation.
 - Proposed actions should be tested and their outcomes measured.
 
-## 7. Proposed Dashboard & Visualisations
+## 6. Proposed Dashboard & Visualisations
 
-### 7.1 Design principle
+### 6.1 Design principle
 
 **Present actionable retail insights rather than displaying raw association rules as the main dashboard output.**
 
@@ -178,7 +163,7 @@ The dashboard should help a retailer answer:
 - Could a proposed action be profitable?
 - Are the relevant products available in stock?
 
-### 7.2 Proposed dashboard sections
+### 6.2 Proposed dashboard sections
 
 #### A. Overview
 
@@ -237,7 +222,7 @@ Suggested columns:
 
 The table can support sorting, filtering, and export. Populate metric values using actual analysis results rather than sample values.
 
-### 7.3 Rule filtering and prioritisation
+### 6.3 Rule filtering and prioritisation
 
 1. Apply a minimum support threshold to remove very rare patterns.
 2. Apply a confidence threshold to identify rules meeting the selected criterion.
@@ -247,7 +232,7 @@ The table can support sorting, filtering, and export. Populate metric values usi
 
 Lift should not be used as the only ranking criterion.
 
-## 8. Limitations & Improvements
+## 7. Limitations & Improvements
 
 | Limitation | Why it matters | Possible improvement |
 |---|---|---|
@@ -261,7 +246,7 @@ Lift should not be used as the only ranking criterion.
 | Substitutes and complements may be confused | Co-purchase alone does not establish the economic relationship | Include pricing, promotion, and product-category analysis |
 | Customer behaviour changes | Historical patterns may become less relevant | Re-run analysis periodically and monitor changes |
 
-## 9. Proposed Processing Flow
+## 8. Proposed Processing Flow
 
 The following is a proposed high-level flow for using MBA results in MarginGuard:
 
@@ -277,7 +262,7 @@ The following is a proposed high-level flow for using MBA results in MarginGuard
 
 This is a proposed flow and should be aligned with the team's final architecture and implementation.
 
-## 10. Evaluation Plan & Next Steps
+## 9. Evaluation Plan & Next Steps
 
 To evaluate FP-Growth against the team's Apriori implementation:
 
@@ -289,16 +274,6 @@ To evaluate FP-Growth against the team's Apriori implementation:
 - [ ] Interpret selected real rules as possible retailer actions.
 - [ ] Refine the dashboard proposal using actual results.
 
-## 11. Contribution Summary
 
-My contribution focuses on the **evaluation and business presentation of Market Basket Analysis** within EZERV MarginGuard.
-
-The work covers:
-
-- Researching FP-Growth and comparing it with Apriori.
-- Understanding support, confidence, and lift.
-- Translating association patterns into possible bundling, cross-selling, and promotion opportunities.
-- Proposing a retailer-friendly dashboard and visualisation strategy.
-- Identifying limitations of basic MBA and possible improvements.
 
 **Intended outcome:** Help MarginGuard present Market Basket Analysis findings in a way that supports practical retail decisions while considering profitability, inventory, and the limitations of association-based insights.
