@@ -23,7 +23,7 @@
 
 Market Basket Analysis (MBA) is a data-mining technique used to identify products that frequently appear together in customer transactions. In EZERV MarginGuard, these patterns can help retailers explore product bundles, cross-selling opportunities, promotions, and product-placement strategies.
 
-This README documents my contribution to the team's MBA work. My focus is on evaluating **FP-Growth**, interpreting association rules, and proposing ways to present the results as useful retail insights.
+
 
 
 
