@@ -1,0 +1,11 @@
+transaction_id,products
+T001,Bread;Milk;Butter
+T002,Bread;Milk
+T003,Bread;Butter
+T004,Milk;Butter
+T005,Bread;Milk;Butter
+T006,Bread;Eggs
+T007,Milk;Eggs
+T008,Bread;Milk;Eggs
+T009,Bread;Butter;Eggs
+T010,Milk;Butter;Eggs
