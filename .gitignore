@@ -8,3 +8,8 @@ __pycache__/
 
 # Streamlit secrets
 .streamlit/secrets.toml
+
+# Store Performance Scorecard
+store-performance-tool/.venv/
+store-performance-tool/data/*.csv
+store-performance-tool/__pycache__/
