@@ -1,0 +1,58 @@
+
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Python cache files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Python testing and coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Frontend dependencies
+node_modules/
+frontend/node_modules/
+
+# Frontend build output
+dist/
+frontend/dist/
+
+# Vite
+frontend/.vite/
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# Uploaded datasets and generated files
+backend/uploads/
+backend/results/
+*.pkl
+*.pkl.gz
+*.joblib
+
+# Temporary files
+*.tmp
+*.bak
+# Datasets
+data/raw/
+data/cleaned_dataset.csv
+
+# Generated results
+results/

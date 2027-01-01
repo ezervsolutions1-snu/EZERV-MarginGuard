@@ -1,0 +1,27 @@
+body { margin: 0; background: #f7f8f8; color: #17231f; font: 15px/1.6 system-ui, sans-serif }
+main { max-width: 900px; margin: auto; padding: 32px 16px }
+header { margin-bottom: 32px } header strong { color: #0b6b53 } h1 { margin: 0; font-size: 26px }
+h3 { font-size: 15px; margin: 16px 0 4px }
+section { background: #fff; border: 1px solid #e3e8e6; border-radius: 8px; padding: 20px; margin-bottom: 24px }
+.drop { display: block; border: 1px dashed #9bb5ac; border-radius: 6px; padding: 16px; text-align: center }
+.drop input { display: block; margin: 8px auto 0 }
+button { background: #0b6b53; color: #fff; border: 1px solid #0b6b53; border-radius: 4px; padding: 6px 14px; cursor: pointer }
+button:disabled { opacity: .4 }
+.sliders { display: flex; flex-wrap: wrap; gap: 32px } .sliders label { flex: 1; min-width: 180px } .sliders input { display: block; width: 100%; accent-color: #0b6b53 }
+dl { display: flex; flex-wrap: wrap; gap: 16px 40px; margin: 0 0 16px }
+dt, .muted { color: #5a6b65; font-size: 13px } dd { margin: 0; font-size: 24px }
+details { margin: 12px 0 20px } summary { cursor: pointer; color: #5a6b65 }
+.tabs, .chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px }
+.tabs button, .chips button { background: none; color: #17231f; border-color: transparent }
+.tabs button.on { border-radius: 0; border-bottom: 2px solid #0b6b53; font-weight: 600 }
+.chips button { border-color: #d5dcd9; border-radius: 20px; font-size: 13px }
+.chips button.on { background: #0b6b53; color: #fff }
+.tabs a { margin-left: auto; color: #0b6b53; font-size: 13px }
+article { border-top: 1px solid #edf0ef; padding: 12px 0 } article h3 { margin: 0 } article p { margin: 2px 0 }
+.scroll { overflow-x: auto } table { width: 100%; border-collapse: collapse; font-size: 13px }
+th, td { text-align: left; padding: 8px; border-bottom: 1px solid #edf0ef } th { cursor: pointer }
+.bar { display: flex; align-items: center; gap: 8px; margin: 6px 0; font-size: 13px }
+.bar span { width: 40%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.bar i { height: 10px; background: #0b6b53; border-radius: 2px }
+.scatter { max-width: 600px; width: 100%; font-size: 11px } .scatter text { text-anchor: middle } circle { fill: #0b6b5399 }
+.warn { color: #8a3b00; background: #fff3e6; padding: 8px 12px; border-radius: 4px }
