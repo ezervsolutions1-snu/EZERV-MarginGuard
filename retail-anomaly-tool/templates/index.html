@@ -1,0 +1,432 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>MarginGuard | Risk Intelligence</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="app-shell">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">M</div>
+            <div>
+                <h5>MarginGuard</h5>
+                <small>RISK INTELLIGENCE</small>
+            </div>
+        </div>
+
+        <div class="sidebar-section">WORKSPACE</div>
+
+        <a href="/" class="nav-link active">
+            <span>▦</span> Exception Monitor
+        </a>
+
+        <a href="#charts" class="nav-link">
+            <span>◷</span> Anomaly Trends
+        </a>
+
+        <a href="#report" class="nav-link">
+            <span>▤</span> Investigation Queue
+        </a>
+
+        <div class="sidebar-section mt-4">DETECTION METHODS</div>
+
+        <div class="method-item">
+            <span class="method-dot orange"></span>
+            Robust Z-score
+        </div>
+
+        <div class="method-item">
+            <span class="method-dot blue"></span>
+            Isolation Forest
+        </div>
+
+        <div class="method-item">
+            <span class="method-dot green"></span>
+            Business Rules
+        </div>
+
+        <div class="sidebar-footer">
+            <div class="status-dot"></div>
+            Analysis engine active
+            <small>Local processing environment</small>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN WORKSPACE -->
+    <main class="main-content">
+
+        <div class="topbar">
+            <div>
+                <small class="breadcrumb-text">
+                    MARGINGUARD / RISK ANALYTICS
+                </small>
+                <div class="page-title">Exception Monitor</div>
+            </div>
+
+            <div class="top-status">
+                <span class="status-dot"></span>
+                Dataset processed
+            </div>
+        </div>
+
+
+        {% if load_error %}
+
+        <div class="alert alert-danger mt-4">
+            <h5>Dataset processing error</h5>
+            {{ load_error }}
+        </div>
+
+        {% else %}
+
+
+        <!-- PAGE INTRO -->
+        <section class="intro-section">
+            <div>
+                <div class="eyebrow">RETAIL ANALYTICS / ANOMALY DETECTION</div>
+                <h2>Transaction Risk Overview</h2>
+                <p>
+                    Monitor unusual product sales, refunds and
+                    transaction patterns requiring investigation.
+                </p>
+            </div>
+
+            <a href="/download" class="export-button">
+                ↓ Export Full Report
+            </a>
+        </section>
+
+
+        <!-- KPI CARDS -->
+        <section class="kpi-grid">
+
+            <div class="kpi-card">
+                <div class="kpi-heading">Total Transactions</div>
+                <div class="kpi-value">
+                    {{ "{:,}".format(total_transactions) }}
+                </div>
+                <div class="kpi-description">
+                    Unique invoice numbers
+                </div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-heading">Products Monitored</div>
+                <div class="kpi-value">
+                    {{ "{:,}".format(total_skus) }}
+                </div>
+                <div class="kpi-description">
+                    Unique product codes
+                </div>
+            </div>
+
+            <div class="kpi-card alert-card">
+                <div class="kpi-heading">Potential Anomalies</div>
+                <div class="kpi-value">
+                    {{ "{:,}".format(total_anomalies) }}
+                </div>
+                <div class="kpi-description">
+                    Alerts requiring review
+                </div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-heading">Returns & Cancellations</div>
+                <div class="kpi-value">
+                    {{ "{:,}".format(refund_count) }}
+                </div>
+                <div class="kpi-description">
+                    Return-related alerts
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- SECONDARY METRICS -->
+        <section class="secondary-grid">
+
+            <div class="secondary-card">
+                <div class="secondary-icon orange-icon">↗</div>
+                <div>
+                    <small>SKU Sales Spikes</small>
+                    <h3>{{ "{:,}".format(spike_count) }}</h3>
+                </div>
+            </div>
+
+            <div class="secondary-card">
+                <div class="secondary-icon blue-icon">!</div>
+                <div>
+                    <small>Unusual Transactions</small>
+                    <h3>{{ "{:,}".format(transaction_count) }}</h3>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- CHARTS -->
+        <section id="charts" class="chart-grid">
+
+            <div class="panel chart-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h5>Detection Breakdown</h5>
+                        <p>Alerts grouped by anomaly category</p>
+                    </div>
+                    <span class="panel-tag">OVERVIEW</span>
+                </div>
+
+                {% if type_chart %}
+                    {{ type_chart | safe }}
+                {% else %}
+                    <p>No anomaly data available.</p>
+                {% endif %}
+            </div>
+
+
+            <div class="panel chart-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h5>Detection Timeline</h5>
+                        <p>Daily anomaly activity</p>
+                    </div>
+                    <span class="panel-tag">TREND</span>
+                </div>
+
+                {% if timeline_chart %}
+                    {{ timeline_chart | safe }}
+                {% else %}
+                    <p>No timeline data available.</p>
+                {% endif %}
+            </div>
+
+        </section>
+
+
+        <!-- DETECTION METHOD SUMMARY -->
+        <section class="panel methods-panel">
+
+            <div class="panel-heading">
+                <div>
+                    <h5>Detection Engine</h5>
+                    <p>Methods used to identify unusual activity</p>
+                </div>
+            </div>
+
+            <div class="methods-grid">
+
+                <div class="method-box">
+                    <span class="method-dot orange"></span>
+                    <div>
+                        <strong>Robust Z-score</strong>
+                        <small>Unusual SKU sales patterns</small>
+                    </div>
+                </div>
+
+                <div class="method-box">
+                    <span class="method-dot blue"></span>
+                    <div>
+                        <strong>Isolation Forest</strong>
+                        <small>Unusual transaction combinations</small>
+                    </div>
+                </div>
+
+                <div class="method-box">
+                    <span class="method-dot green"></span>
+                    <div>
+                        <strong>Business Rules</strong>
+                        <small>Returns and cancellations</small>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FILTERS -->
+        <section class="panel filter-panel">
+
+            <div class="panel-heading">
+                <div>
+                    <h5>Investigation Filters</h5>
+                    <p>Narrow down the alerts requiring attention</p>
+                </div>
+            </div>
+
+            <form method="GET" action="/" class="filter-form">
+
+                <div class="filter-field">
+                    <label>Anomaly Category</label>
+
+                    <select name="type" class="form-select">
+                        <option value="All">All Categories</option>
+
+                        {% for item in types %}
+                        <option value="{{ item }}"
+                            {% if selected_type == item %}selected{% endif %}>
+                            {{ item }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="filter-field">
+                    <label>Severity Level</label>
+
+                    <select name="severity" class="form-select">
+                        <option value="All">All Levels</option>
+
+                        <option value="High"
+                            {% if selected_severity == "High" %}selected{% endif %}>
+                            High
+                        </option>
+
+                        <option value="Medium"
+                            {% if selected_severity == "Medium" %}selected{% endif %}>
+                            Medium
+                        </option>
+                    </select>
+                </div>
+
+                <button type="submit" class="filter-button">
+                    Apply Filters
+                </button>
+
+                <a href="/" class="reset-button">Reset</a>
+
+            </form>
+
+        </section>
+
+
+        <!-- INVESTIGATION REPORT -->
+        <section id="report" class="panel report-panel">
+
+            <div class="panel-heading report-heading">
+                <div>
+                    <h5>Investigation Queue</h5>
+                    <p>
+                        Review unusual activity and understand why
+                        each record was flagged.
+                    </p>
+                </div>
+
+                <span class="panel-tag">
+                    {{ anomalies|length }} DISPLAYED
+                </span>
+            </div>
+
+            <div class="table-responsive">
+
+                <table class="table anomaly-table">
+
+                    <thead>
+                        <tr>
+                            <th>DATE</th>
+                            <th>INVOICE / SKU</th>
+                            <th>ANOMALY TYPE</th>
+                            <th>SEVERITY</th>
+                            <th>SCORE</th>
+                            <th>VALUE</th>
+                            <th>COUNTRY</th>
+                            <th>INVESTIGATION NOTES</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for row in anomalies %}
+
+                        <tr>
+
+                            <td>{{ row.Date }}</td>
+
+                            <td class="entity-cell">
+                                {{ row.Entity }}
+                            </td>
+
+                            <td>{{ row.Type }}</td>
+
+                            <td>
+                                <span class="severity-badge
+                                    {{ row.Severity|lower }}">
+                                    {{ row.Severity }}
+                                </span>
+                            </td>
+
+                            <td>{{ row.Score }}</td>
+
+                            <td>{{ "%.2f"|format(row.Value) }}</td>
+
+                            <td>{{ row.Country }}</td>
+
+                            <td class="reason-cell">
+                                {{ row.Reason }}
+                            </td>
+
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="8" class="empty-state">
+                                No anomalies match these filters.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <div class="report-footer">
+                Showing up to 250 matching records.
+                Download the complete report to review all alerts.
+            </div>
+
+        </section>
+
+
+        <!-- INFORMATION -->
+        <section class="info-panel">
+            <strong>Important:</strong>
+            An anomaly indicates unusual activity, not confirmed fraud.
+            Review the transaction context before taking action.
+        </section>
+
+
+        {% endif %}
+
+
+        <footer>
+            MarginGuard · Retail Risk Intelligence · Internal Prototype
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>

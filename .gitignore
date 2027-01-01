@@ -1,0 +1,15 @@
+# Market Basket Analysis Tool
+market-basket-tool/.venv/
+market-basket-tool/data/*.csv
+
+# Python generated files
+__pycache__/
+*.pyc
+
+# Streamlit secrets
+.streamlit/secrets.toml
+
+# Store Performance Scorecard
+store-performance-tool/.venv/
+store-performance-tool/data/*.csv
+store-performance-tool/__pycache__/
